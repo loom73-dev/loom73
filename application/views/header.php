@@ -23,8 +23,8 @@
                 </ul>
             </li>
             <li class="nav-item"><a href="/main/technical-requirements">Tech</a></li>
-            <li class="nav-item"><a href="https://level73.github.io/loom73/" target="_blank">Docs</a></li>
-            <li class="nav-item"><a href="https://github.com/level73/loom73" target="_blank">Github</a></li>
+            <li class="nav-item"><a href="https://loom73-dev.github.io/loom73/" target="_blank">Docs</a></li>
+            <li class="nav-item"><a href="https://github.com/loom73-dev/loom73" target="_blank">Github</a></li>
         </ul>
     </nav>
     <?php if(isset($user) && $is_authenticated === true): ?>

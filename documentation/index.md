@@ -4,7 +4,7 @@ Loom73 is a small, forkable PHP application blueprint built around explicit arch
 
 This documentation explains how Loom73 works, how to configure and operate an instance, and how to adapt the blueprint without obscuring the resulting application.
 
-If you are discovering Loom73 for the first time, begin with the [project README](https://github.com/level73/loom73#readme). It provides the project overview, principles, technical requirements and initial setup procedure.
+If you are discovering Loom73 for the first time, begin with the [project README](https://github.com/loom73-dev/loom73#readme). It provides the project overview, principles, technical requirements and initial setup procedure.
 
 ## How this documentation is organized
 
@@ -42,7 +42,7 @@ Loom73 is intended to be read as well as used. The documentation therefore expla
 
 Use these documents for the current installation path:
 
-- [project README](https://github.com/level73/loom73#readme) — overview, principles, requirements and quick start.
+- [project README](https://github.com/loom73-dev/loom73#readme) — overview, principles, requirements and quick start.
 - [Deployment guide](deployment.md) — server structure, GitHub Actions, runtime state and deployment procedure.
 - [Shuttle](shuttle.md) — installation, inspection and maintenance from the command line.
 - [Roadmap](roadmap.md) — current milestone, planned work and deliberately excluded features.

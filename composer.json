@@ -3,7 +3,7 @@
   "description": "A lightweight, forkable PHP application blueprint.",
   "type": "project",
   "license": "Apache-2.0",
-  "homepage": "https://github.com/level73/loom73",
+  "homepage": "https://github.com/loom73-dev/loom73",
   "scripts": {
     "test": "@php vendor/bin/phpunit"
   },

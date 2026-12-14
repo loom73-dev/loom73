@@ -1,8 +1,8 @@
 # Loom73
 
-[![Deploy](https://img.shields.io/github/actions/workflow/status/level73/loom73/deploy-test.yml?branch=main&event=push&label=deploy)](https://github.com/level73/loom73/actions/workflows/deploy-test.yml)
-[![Docs](https://img.shields.io/github/actions/workflow/status/level73/loom73/deploy-docs.yml?branch=main&label=docs)](https://github.com/level73/loom73/actions/workflows/deploy-docs.yml)
-[![Release](https://img.shields.io/github/v/release/level73/loom73?display_name=tag)](https://github.com/level73/loom73/releases/latest)
+[![Deploy](https://img.shields.io/github/actions/workflow/status/loom73-dev/loom73/deploy-test.yml?branch=main&event=push&label=deploy)](https://github.com/loom73-dev/loom73/actions/workflows/deploy-test.yml)
+[![Docs](https://img.shields.io/github/actions/workflow/status/loom73-dev/loom73/deploy-docs.yml?branch=main&label=docs)](https://github.com/loom73-dev/loom73/actions/workflows/deploy-docs.yml)
+[![Release](https://img.shields.io/github/v/release/loom73-dev/loom73?display_name=tag)](https://github.com/loom73-dev/loom73/releases/latest)
 ![PHP](https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white)
 
 **A clear foundation for building PHP applications.**
@@ -336,7 +336,7 @@ vendor/             Composer dependencies
 
 The documentation covers installation and configuration, architecture, backend components, frontend utilities and theming, API delivery, deployment, and extension patterns. This README is the entry point; detailed implementation guidance lives in the documentation.
 
-[Read the documentation](https://level73.github.io/loom73/)
+[Read the documentation](https://loom73-dev.github.io/loom73/)
 
 ## Project status
 
@@ -344,7 +344,7 @@ Loom73 is publicly available.
 
 Version 6.1 modernized the frontend build and established clearer boundaries between reusable frontend code, themes, and application-specific presentation.
 
-See [the latest release](https://github.com/level73/loom73/releases/latest) for the current version and [the roadmap](https://level73.github.io/loom73/roadmap/) for planned work.
+See [the latest release](https://github.com/loom73-dev/loom73/releases/latest) for the current version and [the roadmap](https://loom73-dev.github.io/loom73/roadmap/) for planned work.
 
 Future additions are evaluated against three questions:
 
@@ -356,4 +356,4 @@ Capabilities such as data export, PDF generation, spreadsheet output, image deri
 
 ## Built by Level73
 
-Loom73 is developed by [Level73](https://lvl73.it) from patterns refined through the design, development, deployment, and maintenance of real web applications.
+Loom73 is developed by [Level73](https://level73.it) from patterns refined through the design, development, deployment, and maintenance of real web applications.

@@ -1,9 +1,9 @@
 site_name: Loom73 Documentation
 site_description: Documentation for the Loom73 PHP application blueprint
-site_url: https://level73.github.io/loom73/
+site_url: https://loom73-dev.github.io/loom73/
 
-repo_name: level73/loom73
-repo_url: https://github.com/level73/loom73
+repo_name: loom73-dev/loom73
+repo_url: https://github.com/loom73-dev/loom73
 edit_uri: edit/main/documentation/
 
 docs_dir: documentation

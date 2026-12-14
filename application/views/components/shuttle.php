@@ -120,7 +120,7 @@
         <div>
             <h2>References</h2>
             <hr />
-            <a class="button hollow" href="https://level73.github.io/loom73/shuttle/" target="_blank">Read the docs <i class="stitch stitch--arrow"></i></a>
+            <a class="button hollow" href="https://loom73-dev.github.io/loom73/shuttle/" target="_blank">Read the docs <i class="stitch stitch--arrow"></i></a>
         </div>
     </section>
 </main>

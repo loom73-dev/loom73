@@ -94,6 +94,14 @@ export default defineConfig({
             name: 'chromium',
             use: { ...devices['Desktop Chrome'] },
         },
+        {
+            name: 'firefox',
+            use: { ...devices['Desktop Firefox'] },
+        },
+        {
+            name: 'webkit',
+            use: { ...devices['Desktop Safari'] },
+        },
     ],
     webServer: externalBaseURL ? undefined : {
         command: 'php -S 127.0.0.1:8173 -t public_html/public tests/Fixtures/Browser/router.php',

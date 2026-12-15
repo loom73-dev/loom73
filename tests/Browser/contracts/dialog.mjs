@@ -60,7 +60,6 @@ export function defineDialogTests({ name, url, dialog: dialogSelector, opener: o
             await expect(dialog).toBeHidden();
             await expect(dialog).toHaveJSProperty('open', false);
 
-            await opener.focus();
             await opener.click();
             await expectModalOpen(dialog);
             await expect(close).toHaveAccessibleName(/\S/);

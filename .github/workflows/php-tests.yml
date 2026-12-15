@@ -91,6 +91,7 @@ jobs:
         run: npm ci
 
       - name: Install Playwright browsers
+        timeout-minutes: 10
         run: npx playwright install --with-deps chromium firefox webkit
 
       - name: Build frontend in disposable instance
@@ -112,7 +113,7 @@ jobs:
 
       - name: Upload browser report
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: playwright-php-${{ matrix.php }}
           path: |

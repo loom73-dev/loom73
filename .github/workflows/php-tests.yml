@@ -101,6 +101,7 @@ jobs:
 
       - name: Run browser tests
         env:
+          LOOM73_TEST_VISUAL: ${{ matrix.php == '8.4' && '1' || '0' }}
           LOOM73_TEST_MYSQL: '1'
           LOOM73_TEST_DB_HOST: '127.0.0.1'
           LOOM73_TEST_DB_PORT: ${{ job.services.mysql.ports[3306] }}

@@ -102,6 +102,12 @@ export default defineConfig({
             name: 'webkit',
             use: { ...devices['Desktop Safari'] },
         },
+        ...(process.env.LOOM73_TEST_VISUAL === '1' ? [{
+            name: 'visual',
+            testDir: './tests/Visual',
+            use: { ...devices['Desktop Chrome'] },
+            snapshotPathTemplate: '{testDir}/baseline/{platform}/{arg}{ext}',
+        }] : []),
     ],
     webServer: externalBaseURL ? undefined : {
         command: 'php -S 127.0.0.1:8173 -t public_html/public tests/Fixtures/Browser/router.php',

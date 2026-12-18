@@ -8,6 +8,10 @@ Thumbs.db
 node_modules/
 frontend-src/
 
+/tests/
+/phpunit.xml.dist
+/playwright.config.mjs
+
 config/.env
 .env
 

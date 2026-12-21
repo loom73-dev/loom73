@@ -237,75 +237,18 @@ Code updates still require a reviewed Git merge. `loom73.update` applies databas
 
 ## 6.4 — Automated Confidence
 
-Add focused tests around stable contracts.
+**Status: complete**
 
-Priority areas:
+Loom73 6.4 adds automated checks for the backend, fresh installations and the public frontend.
 
-```text
-autoloading
-routing and error responses
-Config
-Connection and QueryResult
-Model CRUD and identifier validation
-authentication and guards
-Yarn validation, replacement and delivery
-Ledger recording and retention
-API responses and method restrictions
-Shuttle command resolution
-```
+- **Backend.** PHPUnit covers autoloading, configuration, routing, authentication and guards, Beam queries and CRUD, Yarn asset handling, Ledger recording and retention, API responses and Shuttle command resolution.
+- **Installation.** CI installs the committed blueprint in a disposable instance with an empty MySQL database. The test verifies the schema, seed data, version baseline and writable storage, then runs `loom73.info`.
+- **Frontend.** Playwright exercises public routes, responsive navigation, dialogs, tooltips, dismissible messages, InView, forms and tables in Chromium, Firefox and WebKit.
+- **Accessibility and visual checks.** Axe scans public pages and interactive states. Chromium compares the Plain desktop homepage and expanded mobile navigation against reviewed Linux baselines.
+- **Continuous integration.** PHP 8.3 and 8.4 jobs validate Composer configuration and platform requirements, lint PHP, run PHPUnit, build frontend assets and run the browser suites. The PHP 8.4 job also runs the visual comparisons.
 
-Add an installation smoke test:
+See the [testing guide](testing.md) for local setup, reusable browser contracts, CI reports and baseline review.
 
-```text
-empty instance
-  → loom73.install
-  → expected schema and seed data
-  → runtime directories
-  → loom73.info
-```
-### Frontend confidence
-
-Add focused browser automation around the public frontend contracts:
-
-```text
-Playwright functional smoke tests
-responsive viewport checks
-navigation and component interactions
-selected visual regression snapshots
-@axe-core/playwright accessibility scans
-```
-
-Accessibility scans should cover both the initial document and meaningful interactive states, including:
-
-```text
-expanded responsive navigation
-open dialogs
-visible tooltips
-form validation feedback
-sorted and paginated tables
-revealed InView content
-```
-
-The target CI matrix is:
-
-```text
-PHP 8.3
-PHP 8.4
-```
-
-with:
-
-```text
-Composer validation
-platform requirement checks
-PHP lint
-focused tests
-npm clean install
-frontend build
-frontend functional smoke tests
-automated accessibility checks
-deployment validation
-```
 ## 6.5 — Public Discovery
 
 Make search-engine exposure an explicit choice of each installed instance.

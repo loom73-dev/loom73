@@ -291,14 +291,19 @@ An endpoint may expose only `username` and `role` while keeping email addresses,
 
 ## Deployment model
 
-Loom73 uses a build-and-sync deployment workflow:
+Loom73 uses GitHub Actions to test changes and deploy the application to the VPS.
 
 ```text
 GitHub Actions
-  → install Composer dependencies
-  → install Node dependencies
-  → build frontend assets
-  → rsync application files to the VPS
+  CI on branch pushes and pull requests targeting main
+    → run PHPUnit on PHP 8.3 and 8.4
+    → build frontend assets and run Playwright tests, including accessibility checks
+    → compare selected Plain theme screenshots with the approved Linux baselines
+
+  Deployment on pushes to main
+    → install production Composer dependencies
+    → install Node dependencies and build frontend assets
+    → sync application files to the VPS with rsync
 ```
 
 The VPS owns instance-specific runtime state:

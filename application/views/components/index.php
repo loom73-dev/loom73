@@ -106,9 +106,9 @@
                 <h4>Dialogs</h4>
                 <p>Modern modals. Vanilla JS for the interactivity, everything else is CSS.</p>
                 <button class="button hollow" type="button" data-dialog-open="example-dialog">Open the Modal Dialog <i class="stitch stitch--info color-accent"></i></button>
-                <dialog id="example-dialog" closedby="any">
+                <dialog id="example-dialog" closedby="any" aria-labelledby="example-dialog-title">
                     <button type="button" data-dialog-close="example-dialog"><i class="stitch stitch--times"><span class="sr-only">Close</span></i></button>
-                    <h3>Example dialog</h3>
+                    <h3 id="example-dialog-title">Example dialog</h3>
                     <p>Hey there!</p>
                 </dialog>
             </div>
@@ -158,7 +158,7 @@
         <div>
             <h2>References</h2>
             <hr />
-            <a class="button hollow" href="https://level73.github.io/loom73/frontend/" target="_blank">Read the docs <i class="stitch stitch--arrow"></i></a>
+            <a class="button hollow" href="https://loom73-dev.github.io/loom73/frontend/" target="_blank">Read the docs <i class="stitch stitch--arrow"></i></a>
         </div>
     </section>
 </main>

@@ -25,6 +25,11 @@ Thumbs.db
 /.cache/
 /tmp/
 /temp/
+/.phpunit.cache/
+
+# Browser test output
+/test-results/
+/playwright-report/
 
 # Frontend Development source maps
 /public_html/public/css/*.map

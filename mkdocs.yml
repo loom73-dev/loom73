@@ -45,6 +45,7 @@ nav:
   - Getting started:
       - Deployment: deployment.md
       - Shuttle CLI: shuttle.md
+      - Testing: testing.md
 
   - Architecture:
       - MVC and request flow: mvc.md

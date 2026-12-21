@@ -60,6 +60,8 @@ export const Loom73UI = {
                 if (!dialog) return;
 
                 if (typeof dialog.showModal === 'function') {
+                    // Ensure native focus restoration after pointer activation in WebKit.
+                    openButton.focus({ preventScroll: true });
                     dialog.showModal();
                     return;
                 }

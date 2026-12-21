@@ -1,6 +1,7 @@
 <?php
 
 use Loom73\Woodframe\Config;
+use Loom73\Shuttle\CommandRegistry;
 
 const ROOT_DIR = __DIR__;
 require_once ROOT_DIR . DIRECTORY_SEPARATOR . 'vendor' . DIRECTORY_SEPARATOR . 'autoload.php';
@@ -18,38 +19,29 @@ Config::load(ROOT_DIR . DIRECTORY_SEPARATOR . 'config' . DIRECTORY_SEPARATOR . '
 /** Load App-specific config overrides */
 Config::loadOverrides(ROOT_DIR . DIRECTORY_SEPARATOR . 'application' . DIRECTORY_SEPARATOR . 'config' . DIRECTORY_SEPARATOR . 'modules');
 
-class Shuttle {
 
-    protected static string $version = '0.2';
-    private static string $command_dir = ROOT_DIR . DIRECTORY_SEPARATOR . 'commands';
-    private static array $command_list = [];
-    private static array $command_file_list = [];
-    public  function __construct()
-    {
-        // Load list of commands from command dir
-        foreach (new DirectoryIterator(self::$command_dir) as $command):
-            if($command->isDot()) continue;
-            self::$command_file_list[] = $command->getBasename('.php');
-        endforeach;
-    }
-    public static function showCommands():void {
-        print_r(self::$command_list);
-    }
-    public static function commandsRegister(): array {
-        foreach (self::$command_file_list as $command):
-            $ClassName =  'Loom73\Shuttle\\'. str_replace( ' ', '', ucwords( str_replace('.', ' ', $command)));
-            self::$command_list[$command] = $ClassName;
-        endforeach;
-        return self::$command_list;
-    }
-}
 
-if($argc > 1):
-    $command = $argv[1];
-    $args = array_slice($argv, 2);
-    $shuttle = new Shuttle();
-    $command_list = Shuttle::commandsRegister();
-    $CommandClassName = $command_list[$command];
-    require_once ROOT_DIR . DIRECTORY_SEPARATOR . 'commands' . DIRECTORY_SEPARATOR . $command . '.php';
-    $Operation = new $CommandClassName($args);
+if ($argc > 1):
+$command = $argv[1];
+$args = array_slice($argv, 2);
+
+$registry = new CommandRegistry(
+ROOT_DIR . DIRECTORY_SEPARATOR . 'commands'
+);
+$resolved = $registry->resolve($command);
+
+if ($resolved === null):
+fwrite(STDERR, "Unknown Shuttle command: {$command}" . PHP_EOL);
+        exit(1);
+    endif;
+
+    require_once $resolved['file'];
+    $className = $resolved['class'];
+
+    if (!class_exists($className, false)):
+        fwrite(STDERR, "Command class not found: {$className}" . PHP_EOL);
+        exit(1);
+    endif;
+
+    $operation = new $className($args);
 endif;

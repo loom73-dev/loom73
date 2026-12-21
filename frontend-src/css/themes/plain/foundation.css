@@ -12,7 +12,7 @@
         --color-accent: oklch(0.493 0.052 165.154);         /** #446B5A **/
         --color-accent-bright: oklch(0.7819 0.1301 165.15);
         --color-accent-brightest: oklch(0.903 0.096 167.313);/** #57D2A3 **/
-        --color-accent-hover: oklch(from var(--color-accent) 70% c h);
+        --color-accent-hover: oklch(from var(--color-accent) 42% c h);
 
         /** Utility colors paired with explicit foreground colors for accessible contrast **/
         --color-utility-danger:  oklch(0.486 0.188 30.089);     /** #B11608 **/

@@ -40,6 +40,12 @@ application/config/modules/*.php
 
 before resolving the requested command.
 
+Shuttle discovers regular `.php` files in `commands/` without executing them. Command names consist of dot-separated segments containing letters, digits or underscores; each segment begins with a letter or underscore.
+
+Names map to classes in `Loom73\Shuttle`: `loom73.info` maps to `Loom73Info`, while `asset_type.new` maps to `Asset_typeNew`.
+
+Unknown command names and missing command classes are reported on STDERR and exit with status code `1`.
+
 ## Available commands
 
 The current command set is:

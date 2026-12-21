@@ -48,7 +48,7 @@ Use `data-dialog-open` and `data-dialog-close` with the dialog ID:
     Open contact information
 </button>
 
-<dialog id="contact-dialog">
+<dialog id="contact-dialog" aria-labelledby="contact-dialog-title">
     <button
         type="button"
         data-dialog-close="contact-dialog"
@@ -60,7 +60,7 @@ Use `data-dialog-open` and `data-dialog-close` with the dialog ID:
         ></span>
     </button>
 
-    <h2>Contact information</h2>
+    <h2 id="contact-dialog-title">Contact information</h2>
     <p>Email us at hello@example.com.</p>
 </dialog>
 ```

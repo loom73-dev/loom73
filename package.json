@@ -1,6 +1,6 @@
 {
   "name": "loom73",
-  "version": "6.3.0",
+  "version": "6.4.0",
   "description": "A continuously evolving foundation of conventions, reusable components, and architectural patterns, woven from years of practical experience in designing and building web applications. It provides a reliable framework for creating robust solutions without reinventing the wheel for every project.",
   "license": "Apache-2.0",
   "author": "Level73",
@@ -10,12 +10,16 @@
     "build": "node frontend-src/build.mjs build",
     "build:assets": "node frontend-src/build.mjs optimize",
     "build:deploy": "node frontend-src/build.mjs build",
-    "watch": "node frontend-src/build.mjs watch"
+    "watch": "node frontend-src/build.mjs watch",
+    "test:browser": "playwright test",
+    "test:browser:report": "playwright show-report"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
     "esbuild": "0.28.2",
     "lightningcss": "1.33.0",
-    "sharp": "0.35.4",
+    "sharp": "0.35.6",
     "svgo": "4.1.0"
   }
 }

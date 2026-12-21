@@ -160,7 +160,9 @@ php shuttle ledger.cleanup --purge --force
 
 Interactive cleanup requests confirmation. Non-interactive or scheduled execution requires `--force`.
 
-When retention is `0`, the current command exits without cleanup. This currently also prevents purge through the command and should be aligned before documenting `--purge` as independent of retention.
+Retention is expressed in non-negative whole days. A value of `0` disables age-based cleanup. Explicit purge remains available, subject to confirmation or `--force` for non-interactive execution.
+
+Invalid retention values cause `LedgerEvent::deleteByRetentionPolicy()` to throw `InvalidArgumentException` before preparing SQL.
 
 ## Boundaries
 
